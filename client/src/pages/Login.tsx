@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
-import { Wallet, Mail, Lock, User, ArrowRight } from "lucide-react";
+import { Wallet, Mail, Lock, User, ArrowRight, Loader2 } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "../components/ui/sonner";
 
@@ -11,18 +11,21 @@ export default function Login() {
   // Login state
   const [loginEmail, setLoginEmail] = useState<string>("");
   const [loginPassword, setLoginPassword] = useState<string>("");
+  const [isLoginLoading, setIsLoginLoading] = useState(false);
 
   // Register state
   const [registerName, setRegisterName] = useState<string>("");
   const [registerEmail, setRegisterEmail] = useState<string>("");
   const [registerPassword, setRegisterPassword] = useState<string>("");
   const [confirmPassword, setConfirmPassword] = useState<string>("");
+  const [isRegisterLoading, setIsRegisterLoading] = useState(false);
 
   const { login, register } = useAuth();
   const navigate = useNavigate();
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
+    setIsLoginLoading(true);
     try {
       await login(loginEmail, loginPassword);
       const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
@@ -31,6 +34,8 @@ export default function Login() {
       else navigate("/dashboard");
     } catch (err: any) {
       toast.error(err || "Login failed");
+    } finally {
+      setIsLoginLoading(false);
     }
   };
 
@@ -47,6 +52,7 @@ export default function Login() {
       return;
     }
 
+    setIsRegisterLoading(true);
     try {
       await register(registerName, registerEmail, registerPassword);
       const storedUser = JSON.parse(localStorage.getItem("user") || "{}");
@@ -55,6 +61,8 @@ export default function Login() {
       else navigate("/dashboard");
     } catch (err: any) {
       toast.error(err || "Registration failed");
+    } finally {
+      setIsRegisterLoading(false);
     }
   };
 
@@ -112,8 +120,8 @@ export default function Login() {
             <button
               onClick={() => setIsLogin(true)}
               className={`flex-1 py-3 px-4 rounded-md font-medium transition-all ${isLogin
-                  ? "bg-white text-blue-600 shadow-sm"
-                  : "text-gray-600 hover:text-gray-900"
+                ? "bg-white text-blue-600 shadow-sm"
+                : "text-gray-600 hover:text-gray-900"
                 }`}
             >
               Sign In
@@ -121,8 +129,8 @@ export default function Login() {
             <button
               onClick={() => setIsLogin(false)}
               className={`flex-1 py-3 px-4 rounded-md font-medium transition-all ${!isLogin
-                  ? "bg-white text-blue-600 shadow-sm"
-                  : "text-gray-600 hover:text-gray-900"
+                ? "bg-white text-blue-600 shadow-sm"
+                : "text-gray-600 hover:text-gray-900"
                 }`}
             >
               Sign Up
@@ -175,10 +183,20 @@ export default function Login() {
 
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all flex items-center justify-center gap-2 group"
+                disabled={isLoginLoading}
+                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                Sign In
-                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                {isLoginLoading ? (
+                  <>
+                    <Loader2 size={20} className="animate-spin" />
+                    Signing In...
+                  </>
+                ) : (
+                  <>
+                    Sign In
+                    <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
               </button>
             </form>
           ) : (
@@ -262,10 +280,20 @@ export default function Login() {
 
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all flex items-center justify-center gap-2 group"
+                disabled={isRegisterLoading}
+                className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white py-3 rounded-lg font-medium hover:from-blue-700 hover:to-purple-700 transition-all flex items-center justify-center gap-2 group disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                Create Account
-                <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                {isRegisterLoading ? (
+                  <>
+                    <Loader2 size={20} className="animate-spin" />
+                    Creating Account...
+                  </>
+                ) : (
+                  <>
+                    Create Account
+                    <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
+                  </>
+                )}
               </button>
             </form>
           )}
