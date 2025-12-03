@@ -1,10 +1,27 @@
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import type { DashboardStats, PaginatedResponse, Transaction, User, TransactionStatus, TransactionType } from '../types';
+import type {
+  DashboardStats,
+  PaginatedResponse,
+  Transaction,
+  User,
+  TransactionStatus,
+  TransactionType,
+} from '../types';
 import { api } from '../utils/api';
 import { toast } from 'sonner';
 import { Toaster } from '../components/ui/sonner';
-import { LayoutDashboard, Users, LogOut, CheckCircle, XCircle, Filter, Wallet, TrendingUp, TrendingDown } from 'lucide-react';
+import {
+  LayoutDashboard,
+  Users,
+  LogOut,
+  CheckCircle,
+  XCircle,
+  Filter,
+  Wallet,
+  TrendingUp,
+  TrendingDown,
+} from 'lucide-react';
 import {
   Dialog,
   DialogContent,
@@ -16,7 +33,9 @@ import {
 
 export default function AdminDashboard() {
   const { logout } = useAuth();
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'users'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'users'>(
+    'dashboard'
+  );
 
   // Dashboard State
   const [requests, setRequests] = useState<Transaction[]>([]);
@@ -26,7 +45,9 @@ export default function AdminDashboard() {
   });
 
   // Filter State
-  const [statusFilter, setStatusFilter] = useState<TransactionStatus | 'ALL'>('ALL');
+  const [statusFilter, setStatusFilter] = useState<TransactionStatus | 'ALL'>(
+    'ALL'
+  );
   const [typeFilter, setTypeFilter] = useState<TransactionType | 'ALL'>('ALL');
 
   // Users State
@@ -35,7 +56,10 @@ export default function AdminDashboard() {
 
   // Dialog State
   const [dialogOpen, setDialogOpen] = useState(false);
-  const [selectedTransaction, setSelectedTransaction] = useState<{ id: number; action: 'APPROVE' | 'REJECT' } | null>(null);
+  const [selectedTransaction, setSelectedTransaction] = useState<{
+    id: number;
+    action: 'APPROVE' | 'REJECT';
+  } | null>(null);
   const [remark, setRemark] = useState('');
 
   useEffect(() => {
@@ -94,7 +118,9 @@ export default function AdminDashboard() {
         action: selectedTransaction.action,
         remark: remark.trim() || undefined,
       });
-      toast(`Request ${selectedTransaction.action}ED successfully`, { position: 'top-center' });
+      toast(`Request ${selectedTransaction.action}ED successfully`, {
+        position: 'top-center',
+      });
       setDialogOpen(false);
       setSelectedTransaction(null);
       setRemark('');
@@ -121,8 +147,12 @@ export default function AdminDashboard() {
       return 'Transaction Requests';
     }
 
-    const statusText = hasStatusFilter ? statusFilter.charAt(0) + statusFilter.slice(1).toLowerCase() : '';
-    const typeText = hasTypeFilter ? typeFilter.charAt(0) + typeFilter.slice(1).toLowerCase() : '';
+    const statusText = hasStatusFilter
+      ? statusFilter.charAt(0) + statusFilter.slice(1).toLowerCase()
+      : '';
+    const typeText = hasTypeFilter
+      ? typeFilter.charAt(0) + typeFilter.slice(1).toLowerCase()
+      : '';
 
     if (hasStatusFilter && hasTypeFilter) {
       return `${statusText} ${typeText} Requests`;
@@ -134,7 +164,7 @@ export default function AdminDashboard() {
   };
 
   return (
-    <div className='min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50'>
+    <div className='min-h-screen bg-linear-to-br from-blue-50 via-white to-purple-50'>
       <Toaster />
 
       {/* Header */}
@@ -142,11 +172,16 @@ export default function AdminDashboard() {
         <div className='max-w-7xl mx-auto px-6 py-4'>
           <div className='flex justify-between items-center'>
             <div className='flex items-center gap-3'>
-              <div className='p-2 bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl'>
-                <Wallet size={24} className='text-white' />
+              <div className='p-2 bg-linear-to-br from-blue-600 to-purple-600 rounded-xl'>
+                <Wallet
+                  size={24}
+                  className='text-white'
+                />
               </div>
               <div>
-                <h1 className='text-xl font-bold text-gray-800'>E-Wallet Admin</h1>
+                <h1 className='text-xl font-bold text-gray-800'>
+                  E-Wallet Admin
+                </h1>
                 <p className='text-sm text-gray-500'>Management Dashboard</p>
               </div>
             </div>
@@ -167,20 +202,22 @@ export default function AdminDashboard() {
           <div className='flex gap-1'>
             <button
               onClick={() => setActiveTab('dashboard')}
-              className={`flex items-center gap-2 px-6 py-4 font-medium transition-all border-b-2 ${activeTab === 'dashboard'
-                ? 'border-blue-600 text-blue-600'
-                : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
-                }`}
+              className={`flex items-center gap-2 px-6 py-4 font-medium transition-all border-b-2 ${
+                activeTab === 'dashboard'
+                  ? 'border-blue-600 text-blue-600'
+                  : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
+              }`}
             >
               <LayoutDashboard size={20} />
               <span>Dashboard</span>
             </button>
             <button
               onClick={() => setActiveTab('users')}
-              className={`flex items-center gap-2 px-6 py-4 font-medium transition-all border-b-2 ${activeTab === 'users'
-                ? 'border-blue-600 text-blue-600'
-                : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
-                }`}
+              className={`flex items-center gap-2 px-6 py-4 font-medium transition-all border-b-2 ${
+                activeTab === 'users'
+                  ? 'border-blue-600 text-blue-600'
+                  : 'border-transparent text-gray-600 hover:text-gray-900 hover:border-gray-300'
+              }`}
             >
               <Users size={20} />
               <span>Users</span>
@@ -195,26 +232,42 @@ export default function AdminDashboard() {
           <div className='animate-in fade-in duration-500'>
             {/* Stats Section */}
             <div className='grid grid-cols-1 md:grid-cols-2 gap-6 mb-8'>
-              <div className='bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl shadow-lg p-6 text-white relative overflow-hidden'>
+              <div className='bg-linear-to-br from-green-500 to-emerald-600 rounded-2xl shadow-lg p-6 text-white relative overflow-hidden'>
                 <div className='absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16'></div>
                 <div className='relative z-10'>
                   <div className='flex items-center gap-2 mb-2'>
-                    <TrendingDown size={20} className='text-green-100' />
-                    <h3 className='text-green-100 font-medium'>Pending Deposits</h3>
+                    <TrendingDown
+                      size={20}
+                      className='text-green-100'
+                    />
+                    <h3 className='text-green-100 font-medium'>
+                      Pending Deposits
+                    </h3>
                   </div>
                   <p className='text-5xl font-bold'>{stats.pendingDeposits}</p>
-                  <p className='text-green-100 text-sm mt-2'>Awaiting approval</p>
+                  <p className='text-green-100 text-sm mt-2'>
+                    Awaiting approval
+                  </p>
                 </div>
               </div>
-              <div className='bg-gradient-to-br from-blue-500 to-purple-600 rounded-2xl shadow-lg p-6 text-white relative overflow-hidden'>
+              <div className='bg-linear-to-br from-blue-500 to-purple-600 rounded-2xl shadow-lg p-6 text-white relative overflow-hidden'>
                 <div className='absolute top-0 right-0 w-32 h-32 bg-white/10 rounded-full -mr-16 -mt-16'></div>
                 <div className='relative z-10'>
                   <div className='flex items-center gap-2 mb-2'>
-                    <TrendingUp size={20} className='text-blue-100' />
-                    <h3 className='text-blue-100 font-medium'>Pending Withdrawals</h3>
+                    <TrendingUp
+                      size={20}
+                      className='text-blue-100'
+                    />
+                    <h3 className='text-blue-100 font-medium'>
+                      Pending Withdrawals
+                    </h3>
                   </div>
-                  <p className='text-5xl font-bold'>{stats.pendingWithdrawals}</p>
-                  <p className='text-blue-100 text-sm mt-2'>Awaiting approval</p>
+                  <p className='text-5xl font-bold'>
+                    {stats.pendingWithdrawals}
+                  </p>
+                  <p className='text-blue-100 text-sm mt-2'>
+                    Awaiting approval
+                  </p>
                 </div>
               </div>
             </div>
@@ -224,17 +277,31 @@ export default function AdminDashboard() {
               <div className='flex flex-wrap items-center gap-4'>
                 <div className='flex items-center gap-2'>
                   <div className='p-2 bg-blue-50 rounded-lg'>
-                    <Filter size={18} className='text-blue-600' />
+                    <Filter
+                      size={18}
+                      className='text-blue-600'
+                    />
                   </div>
-                  <span className='text-sm font-semibold text-gray-700'>Filter Transactions</span>
+                  <span className='text-sm font-semibold text-gray-700'>
+                    Filter Transactions
+                  </span>
                 </div>
 
                 <div className='flex items-center gap-2'>
-                  <label htmlFor='status-filter' className='text-sm font-medium text-gray-600'>Status:</label>
+                  <label
+                    htmlFor='status-filter'
+                    className='text-sm font-medium text-gray-600'
+                  >
+                    Status:
+                  </label>
                   <select
                     id='status-filter'
                     value={statusFilter}
-                    onChange={(e) => setStatusFilter(e.target.value as TransactionStatus | 'ALL')}
+                    onChange={(e) =>
+                      setStatusFilter(
+                        e.target.value as TransactionStatus | 'ALL'
+                      )
+                    }
                     className='px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white'
                   >
                     <option value='ALL'>All Statuses</option>
@@ -245,11 +312,18 @@ export default function AdminDashboard() {
                 </div>
 
                 <div className='flex items-center gap-2'>
-                  <label htmlFor='type-filter' className='text-sm font-medium text-gray-600'>Type:</label>
+                  <label
+                    htmlFor='type-filter'
+                    className='text-sm font-medium text-gray-600'
+                  >
+                    Type:
+                  </label>
                   <select
                     id='type-filter'
                     value={typeFilter}
-                    onChange={(e) => setTypeFilter(e.target.value as TransactionType | 'ALL')}
+                    onChange={(e) =>
+                      setTypeFilter(e.target.value as TransactionType | 'ALL')
+                    }
                     className='px-4 py-2 border border-gray-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent bg-white'
                   >
                     <option value='ALL'>All Types</option>
@@ -274,42 +348,73 @@ export default function AdminDashboard() {
 
             {/* Requests Table */}
             <div className='bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden'>
-              <div className='p-6 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white'>
-                <h3 className='text-xl font-bold text-gray-800'>{getTableTitle()}</h3>
+              <div className='p-6 border-b border-gray-100 bg-linear-to-r from-gray-50 to-white'>
+                <h3 className='text-xl font-bold text-gray-800'>
+                  {getTableTitle()}
+                </h3>
               </div>
               <div className='overflow-x-auto'>
                 <table className='w-full text-left'>
                   <thead className='bg-gray-50'>
                     <tr>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>User</th>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>Type</th>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>Amount</th>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>Details</th>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>Status</th>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>Actions</th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        User
+                      </th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        Type
+                      </th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        Amount
+                      </th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        Details
+                      </th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        Status
+                      </th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        Actions
+                      </th>
                     </tr>
                   </thead>
                   <tbody className='divide-y divide-gray-100'>
                     {requests.length === 0 ? (
                       <tr>
-                        <td colSpan={6} className='p-8 text-center text-gray-500'>
+                        <td
+                          colSpan={6}
+                          className='p-8 text-center text-gray-500'
+                        >
                           No pending requests found
                         </td>
                       </tr>
                     ) : (
                       requests.map((req) => (
-                        <tr key={req.id} className='hover:bg-gray-50 transition-colors'>
+                        <tr
+                          key={req.id}
+                          className='hover:bg-gray-50 transition-colors'
+                        >
                           <td className='p-4'>
-                            <div className='font-medium text-gray-900'>{req.user?.name}</div>
-                            <div className='text-sm text-gray-500'>{req.user?.email}</div>
+                            <div className='font-medium text-gray-900'>
+                              {req.user?.name}
+                            </div>
+                            <div className='text-sm text-gray-500'>
+                              {req.user?.email}
+                            </div>
                           </td>
                           <td className='p-4'>
-                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${req.type === 'DEPOSIT' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'
-                              }`}>
+                            <span
+                              className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                                req.type === 'DEPOSIT'
+                                  ? 'bg-green-100 text-green-800'
+                                  : 'bg-red-100 text-red-800'
+                              }`}
+                            >
                               {req.type}
                             </span>
                           </td>
-                          <td className='p-4 font-medium'>{req.amount.toLocaleString()} ETB</td>
+                          <td className='p-4 font-medium'>
+                            {req.amount.toLocaleString()} ETB
+                          </td>
                           <td className='p-4 text-sm text-gray-600'>
                             {req.type === 'DEPOSIT'
                               ? `Ref: ${req.referenceNumber || 'N/A'}`
@@ -324,16 +429,20 @@ export default function AdminDashboard() {
                             {req.status === 'PENDING' && (
                               <div className='flex space-x-2'>
                                 <button
-                                  onClick={() => openProcessDialog(req.id, 'APPROVE')}
+                                  onClick={() =>
+                                    openProcessDialog(req.id, 'APPROVE')
+                                  }
                                   className='p-1 text-green-600 hover:bg-green-50 rounded transition-colors'
-                                  title="Approve"
+                                  title='Approve'
                                 >
                                   <CheckCircle size={20} />
                                 </button>
                                 <button
-                                  onClick={() => openProcessDialog(req.id, 'REJECT')}
+                                  onClick={() =>
+                                    openProcessDialog(req.id, 'REJECT')
+                                  }
                                   className='p-1 text-red-600 hover:bg-red-50 rounded transition-colors'
-                                  title="Reject"
+                                  title='Reject'
                                 >
                                   <XCircle size={20} />
                                 </button>
@@ -351,43 +460,73 @@ export default function AdminDashboard() {
         ) : (
           <div className='animate-in fade-in duration-500'>
             <div className='bg-white rounded-2xl shadow-lg border border-gray-100 overflow-hidden'>
-              <div className='p-6 border-b border-gray-100 bg-gradient-to-r from-gray-50 to-white'>
-                <h3 className='text-xl font-bold text-gray-800'>User Management</h3>
-                <p className='text-sm text-gray-500 mt-1'>View and manage all registered users</p>
+              <div className='p-6 border-b border-gray-100 bg-linear-to-r from-gray-50 to-white'>
+                <h3 className='text-xl font-bold text-gray-800'>
+                  User Management
+                </h3>
+                <p className='text-sm text-gray-500 mt-1'>
+                  View and manage all registered users
+                </p>
               </div>
               <div className='overflow-x-auto'>
                 <table className='w-full text-left'>
                   <thead className='bg-gray-50'>
                     <tr>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>ID</th>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>Name</th>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>Email</th>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>Role</th>
-                      <th className='p-4 text-sm font-semibold text-gray-600'>Balance</th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        ID
+                      </th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        Name
+                      </th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        Email
+                      </th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        Role
+                      </th>
+                      <th className='p-4 text-sm font-semibold text-gray-600'>
+                        Balance
+                      </th>
                     </tr>
                   </thead>
                   <tbody className='divide-y divide-gray-100'>
                     {loading ? (
                       <tr>
-                        <td colSpan={5} className='p-8 text-center text-gray-500'>
+                        <td
+                          colSpan={5}
+                          className='p-8 text-center text-gray-500'
+                        >
                           Loading users...
                         </td>
                       </tr>
                     ) : users.length === 0 ? (
                       <tr>
-                        <td colSpan={5} className='p-8 text-center text-gray-500'>
+                        <td
+                          colSpan={5}
+                          className='p-8 text-center text-gray-500'
+                        >
                           No users found
                         </td>
                       </tr>
                     ) : (
                       users.map((user) => (
-                        <tr key={user.id} className='hover:bg-gray-50 transition-colors'>
+                        <tr
+                          key={user.id}
+                          className='hover:bg-gray-50 transition-colors'
+                        >
                           <td className='p-4 text-gray-500'>#{user.id}</td>
-                          <td className='p-4 font-medium text-gray-900'>{user.name}</td>
+                          <td className='p-4 font-medium text-gray-900'>
+                            {user.name}
+                          </td>
                           <td className='p-4 text-gray-600'>{user.email}</td>
                           <td className='p-4'>
-                            <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${user.role === 'ADMIN' ? 'bg-purple-100 text-purple-800' : 'bg-gray-100 text-gray-800'
-                              }`}>
+                            <span
+                              className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                                user.role === 'ADMIN'
+                                  ? 'bg-purple-100 text-purple-800'
+                                  : 'bg-gray-100 text-gray-800'
+                              }`}
+                            >
                               {user.role}
                             </span>
                           </td>
@@ -406,11 +545,15 @@ export default function AdminDashboard() {
       </main>
 
       {/* Process Transaction Dialog */}
-      <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
+      <Dialog
+        open={dialogOpen}
+        onOpenChange={setDialogOpen}
+      >
         <DialogContent>
           <DialogHeader>
             <DialogTitle>
-              {selectedTransaction?.action === 'APPROVE' ? 'Approve' : 'Reject'} Transaction
+              {selectedTransaction?.action === 'APPROVE' ? 'Approve' : 'Reject'}{' '}
+              Transaction
             </DialogTitle>
             <DialogDescription>
               {selectedTransaction?.action === 'APPROVE'
@@ -419,7 +562,10 @@ export default function AdminDashboard() {
             </DialogDescription>
           </DialogHeader>
           <div className='py-4'>
-            <label htmlFor='remark' className='block text-sm font-medium text-gray-700 mb-2'>
+            <label
+              htmlFor='remark'
+              className='block text-sm font-medium text-gray-700 mb-2'
+            >
               Remark (optional)
             </label>
             <textarea
@@ -440,10 +586,11 @@ export default function AdminDashboard() {
             </button>
             <button
               onClick={handleProcess}
-              className={`px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors ${selectedTransaction?.action === 'APPROVE'
-                ? 'bg-green-600 hover:bg-green-700'
-                : 'bg-red-600 hover:bg-red-700'
-                }`}
+              className={`px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors ${
+                selectedTransaction?.action === 'APPROVE'
+                  ? 'bg-green-600 hover:bg-green-700'
+                  : 'bg-red-600 hover:bg-red-700'
+              }`}
             >
               {selectedTransaction?.action === 'APPROVE' ? 'Approve' : 'Reject'}
             </button>
