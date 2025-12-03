@@ -1,6 +1,6 @@
 # E-wallet
 
-This project is a basic online wallet system with a Reactjs client and a Nestjs server that where users can deposit or withdraw money, but the actions must be approved by an admin before the balance is updated. You can run the app locally using using `pnpm` or any other Node package manager.
+This project is a basic online wallet system with a ReactJS client and a NestJS server where users can deposit or withdraw money, but the actions must be approved by an admin before the balance is updated. You can run the app locally using `pnpm` or any other Node package manager.
 
 ## Prerequisite
 
@@ -52,10 +52,15 @@ Start the application
 
 ```bash
 # start the server
-# Make sure you have a postgres database running
-# Add the database url in server/.env file
+# Make sure you have a PostgreSQL database running
+# Add the database URL in server/.env file
   cd server
   pnpm dev
 ```
 
 Open your browser and visit http://localhost:5173
+<img width="1558" height="946" alt="Screenshot from 2025-12-03 20-14-37" src="https://github.com/user-attachments/assets/12859e5f-e4f4-4a10-a8c7-e6e5637bc670" />
+
+<img width="1558" height="946" alt="Screenshot from 2025-12-03 20-13-54" src="https://github.com/user-attachments/assets/d797a4ae-e372-4177-8887-658d6c99bfd4" />
+<img width="1558" height="946" alt="Screenshot from 2025-12-03 20-13-32" src="https://github.com/user-attachments/assets/d0eeebe2-627c-4f87-b0b5-e634ead2356e" />
+<img width="1558" height="946" alt="Screenshot from 2025-12-03 20-13-39" src="https://github.com/user-attachments/assets/7eb55bd9-f779-48af-b74e-014c47f6e215" />
